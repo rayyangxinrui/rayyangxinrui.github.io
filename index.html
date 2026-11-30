@@ -7,6 +7,7 @@
 <meta property="og:title" content="Ray Yang · 杨欣睿">
 <meta property="og:description" content="Game designer · NYU Game Center">
 <meta property="og:image" content="https://rayyangxinrui.github.io/img/overflow-shot1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230B0B0C%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2216%22 fill=%22%23EEEDEA%22 text-anchor=%22middle%22%3ERY%3C/text%3E%3C/svg%3E">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -53,6 +54,10 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .reel{position:relative;height:calc(var(--n,7) * 100svh)}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
 #gl,.fallback{position:absolute;inset:0;width:100%;height:100%}
+#gl{opacity:0;transition:opacity 1.4s ease}
+#gl.ready{opacity:1}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .fallback img.on{opacity:.55}
 .fallback{display:none}
@@ -63,7 +68,8 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .panels{position:absolute;inset:0;z-index:2;pointer-events:none}
 .panel{position:absolute;left:var(--gl);right:var(--gr);bottom:max(48px,9vh);max-width:640px;display:flex;flex-direction:column;gap:18px;pointer-events:none}
 .panel.on{pointer-events:auto}
-.panel .rise{display:block;overflow:hidden}
+.panel{text-shadow:0 1px 24px rgba(0,0,0,.45)}
+.panel .rise{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.24em}
 .panel .rise > *{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
 .panel .fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s var(--ease)}
 .panel.on .rise > *{transform:none;transition-delay:.08s}
@@ -271,7 +277,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     langBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
     buildRail();
-    try{ localStorage.setItem('lang', l); }catch(e){}
   }
 
   /* reel state */
@@ -301,14 +306,19 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   function setActive(i){
     if(i === active) return;
     active = i;
-    panels.forEach(function(p, k){ p.classList.toggle('on', k === i); });
+    panels.forEach(function(p, k){ p.classList.toggle('on', k === i); if(k === i) p.removeAttribute('inert'); else p.setAttribute('inert', ''); });
     Array.prototype.forEach.call(rail.children, function(b, k){ b.classList.toggle('on', k === i); });
     cnt.textContent = String(i).padStart(2, '0');
   }
 
-  var saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
-  setLang(saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
-  langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  // English by default; a viewer's own choice is remembered once they click.
+  var saved = null; try{ saved = localStorage.getItem('site-lang'); }catch(e){}
+  setLang(saved === 'zh' ? 'zh' : 'en');
+  langBtns.forEach(function(b){ b.addEventListener('click', function(){
+    setLang(b.dataset.set);
+    try{ localStorage.setItem('site-lang', b.dataset.set); }catch(e){}
+  }); });
+  panels.forEach(function(p, k){ if(k !== active) p.setAttribute('inert', ''); });
 
   /* header gets a backdrop once the reel has scrolled away */
   var topBar = document.querySelector('.top');
@@ -407,6 +417,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
         size[i] = [im.naturalWidth, im.naturalHeight]; dirty = true;
+        if(i === 0) canvas.classList.add('ready');
       };
       im.src = src;
     });
