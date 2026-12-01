@@ -90,15 +90,15 @@ body[data-lang="zh"] .h1{font-family:"Noto Sans SC",var(--d);font-weight:900;let
 #s-title{padding-top:70px;padding-bottom:56px}
 .title-col{width:100%;max-width:1240px;margin:0 auto}
 .title-col > *{max-width:560px}
-.logo{width:auto;max-width:min(100%,480px);max-height:max(200px,36vh);filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.logo{width:auto;max-width:min(100%,460px);max-height:max(180px,32vh);filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 .js .logo{animation:drop .8s var(--spring) .1s both,float 7s ease-in-out 1s infinite}
 @keyframes drop{from{opacity:0;transform:translateY(-30px) scale(1.15) rotate(-6deg)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-8px) rotate(-1deg)}}
 .who{margin-top:22px;font:600 15px var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--p2)}
 .lede{margin-top:10px;font-size:clamp(16px,1.35vw,19px);color:var(--p2);max-width:32em}
 .menu{position:relative;margin-top:38px;width:min(100%,470px)}
-.mi{position:relative;z-index:1;display:flex;align-items:baseline;gap:14px;width:100%;padding:9px 20px 9px 18px;background:none;border:0;cursor:pointer;text-align:left;text-decoration:none;
-  font:700 clamp(30px,3.1vw,42px)/1.08 var(--d);text-transform:uppercase;letter-spacing:.02em;color:var(--p3);transition:color .2s,padding .3s var(--ease)}
+.mi{position:relative;z-index:1;display:flex;align-items:baseline;gap:14px;width:100%;padding:7px 20px 7px 18px;background:none;border:0;cursor:pointer;text-align:left;text-decoration:none;
+  font:700 clamp(28px,2.8vw,38px)/1.08 var(--d);text-transform:uppercase;letter-spacing:.02em;color:var(--p3);transition:color .2s,padding .3s var(--ease)}
 body[data-lang="zh"] .mi{font-family:"Noto Sans SC",var(--d);font-weight:900;font-size:clamp(26px,2.6vw,36px);letter-spacing:.06em}
 .mi::before{content:"\25B6";position:absolute;left:6px;top:50%;font-size:13px;transform:translateY(-50%) scale(0);transition:transform .25s var(--spring)}
 .mi small{margin-left:auto;font:500 14px var(--f);letter-spacing:.02em;text-transform:none;color:var(--p2);opacity:0;transition:opacity .2s;white-space:nowrap}
@@ -143,6 +143,25 @@ body[data-lang="zh"] .pv-title{font-family:"Noto Sans SC",var(--d);font-weight:9
 .swap{animation:swap .35s var(--ease)}
 @keyframes swap{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+/* the long page: work, skills, about, contact */
+.part{scroll-margin-top:70px}
+.part + .part{padding-top:clamp(80px,9vw,130px);margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
+.part .h1:focus{outline:none}
+.next-cue{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(40px,5vw,64px);font:700 15px var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--p3);text-decoration:none;transition:color .2s}
+body[data-lang="zh"] .next-cue{letter-spacing:.06em;font-family:"Noto Sans SC",var(--d)}
+.next-cue span:first-child{display:inline-block;color:var(--purple);font-size:13px;animation:nudge 1.6s ease-in-out infinite}
+.next-cue:hover{color:var(--paper)}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.scards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.scard{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);border-top:4px solid var(--purple);padding:26px 26px 28px}
+.scard h3{margin-top:10px;font:800 clamp(30px,2.8vw,40px)/1.02 var(--d);text-transform:uppercase;letter-spacing:.005em}
+.scard h3 i{font-style:normal;color:var(--purple);margin:0 .1em}
+.s-sub{margin-top:14px;color:var(--p2);font-size:16.5px}
+.blist{display:grid;gap:12px;margin-top:20px;flex:1}
+.blist li,.d-body li{position:relative;padding-left:26px;font-size:16px;line-height:1.6;color:var(--p2)}
+.blist li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;background:var(--purple);transform:skewX(-12deg)}
+.blist b{color:var(--paper);font-weight:600}
+
 /* buttons: skewed plates */
 .btn{position:relative;z-index:0;display:inline-flex;align-items:center;gap:10px;padding:11px 22px 12px;font:700 16px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);text-decoration:none;background:none;border:0;cursor:pointer}
 body[data-lang="zh"] .btn{letter-spacing:.06em;font-family:"Noto Sans SC",var(--d)}
@@ -167,7 +186,7 @@ body[data-lang="zh"] .fact dd big{font-family:"Noto Sans SC",var(--d);font-weigh
 .d-body h2{font:700 24px var(--d);letter-spacing:.14em;text-transform:uppercase}
 body[data-lang="zh"] .d-body h2{font-family:"Noto Sans SC",var(--d);letter-spacing:.06em}
 .d-body ul{display:grid;gap:14px}
-.d-body li{position:relative;padding-left:26px;font-size:17.5px;line-height:1.6;color:var(--p2);max-width:62ch}
+.d-body li{position:relative;padding-left:26px;font-size:17.5px;line-height:1.6;color:var(--p2);max-width:64ch}
 .d-body li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;background:var(--purple);transform:skewX(-12deg)}
 .d-body li a{color:var(--paper)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:start;margin-top:clamp(48px,6vw,76px)}
@@ -226,7 +245,7 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
   .slot .sp{grid-column:2;grid-row:auto;text-align:left;font-size:12.5px}
   .slot .sp b{display:inline;font-size:12.5px;margin-right:6px}
   .slot .st{white-space:normal}
-  .d-hero,.d-body,.about{grid-template-columns:1fr}
+  .d-hero,.d-body,.about,.scards{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr}
   .pn a{max-width:100%}
@@ -267,6 +286,7 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       <nav class="menu" id="menu" aria-label="Main menu">
         <span class="selbar" aria-hidden="true"></span>
         <a class="mi" href="#/work"><span class="en">Selected Work</span><span class="zh">作品</span><small><span class="en">6 projects</span><span class="zh">6 个项目</span></small></a>
+        <a class="mi" href="#/skills"><span class="en">AI Skills</span><span class="zh">AI Skills</span><small><span class="en">Workflows I've built</span><span class="zh">我搭建的工作流</span></small></a>
         <a class="mi" href="#/about"><span class="en">About</span><span class="zh">关于我</span><small><span class="en">Profile &amp; skills</span><span class="zh">简介与技能</span></small></a>
         <a class="mi" href="#/contact"><span class="en">Contact</span><span class="zh">联系方式</span><small>xy3121@nyu.edu</small></a>
         <button class="mi" type="button" id="langItem"><span class="en">Language</span><span class="zh">语言</span><span class="val"><span class="en"><b>EN</b> / 中文</span><span class="zh">EN / <b>中文</b></span></span></button>
@@ -280,70 +300,99 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="screen" id="s-work" aria-labelledby="work-h">
+  <!-- WORK → SKILLS → ABOUT → CONTACT: one continuous scroll -->
+  <section class="screen" id="s-main" aria-label="Portfolio">
     <div class="inner">
-      <p class="kicker"><span class="en">Select a project</span><span class="zh">选择项目</span></p>
-      <h2 class="h1" id="work-h"><span class="en">Selected Work</span><span class="zh">作品</span></h2>
-      <div class="work">
-        <ol class="slots" id="slots"><span class="selbar" aria-hidden="true"></span></ol>
-        <aside class="preview" id="preview" aria-live="polite"></aside>
-      </div>
+      <section class="part" id="p-work" data-part="work" aria-labelledby="work-h">
+        <p class="kicker"><span class="en">Select a project</span><span class="zh">选择项目</span></p>
+        <h2 class="h1" id="work-h" tabindex="-1"><span class="en">Selected Work</span><span class="zh">作品</span></h2>
+        <div class="work">
+          <ol class="slots" id="slots"><span class="selbar" aria-hidden="true"></span></ol>
+          <aside class="preview" id="preview" aria-live="polite"></aside>
+        </div>
+        <a class="next-cue" href="#/skills"><span>▼</span><span class="en">Next: AI Skills</span><span class="zh">下一节：AI Skills</span></a>
+      </section>
+
+      <section class="part" id="p-skills" data-part="skills" aria-labelledby="skills-h">
+        <p class="kicker"><span class="en">AI workflows I've built</span><span class="zh">我搭建的 AI 工作流</span></p>
+        <h2 class="h1" id="skills-h" tabindex="-1"><span class="en">AI Skills</span><span class="zh">AI Skills</span></h2>
+        <div class="scards">
+          <article class="scard">
+            <p class="kicker"><span class="en">Claude Code Skills · Tested on Hero Shooting</span><span class="zh">Claude Code Skill · 以 Hero Shooting 为测试项目</span></p>
+            <h3>RayLoop Skills <i>+</i> Hero Shooting</h3>
+            <p class="s-sub"><span class="en">Prompt-engineering skills that turn a goal into one prompt: the agent sets a concrete quality bar, splits the work into small pieces, runs a builder and a separate harsh critic on each, compares results blind against the bar, and loops until it wins.</span><span class="zh">一组提示词工程 Skill，把一个目标变成一条完整提示词：让 Agent 设定具体的质量标准，把工作拆成可评判的小块，分别由构建者和独立的严格评审处理，再与标准做盲测对比，循环迭代直到达标。</span></p>
+            <ul class="blist">
+              <li><span class="en">Rebuilt from seven real rounds of running the original gauntlet-loop on <b>Hero Shooting</b>, a photorealistic Three.js hero shooter generated from a single prompt.</span><span class="zh">在 <b>Hero Shooting</b>（由单条提示词生成的写实风格 Three.js 英雄射击游戏）上实际运行原版 gauntlet-loop 七轮，并据此重构。</span></li>
+              <li><span class="en">Added what those rounds taught: prove a piece works before judging how it looks, trust only validated measurements, verify a critic's finding before spending a round on it, and stop on diminishing returns.</span><span class="zh">把七轮实践的经验写进 Skill：先验证功能正确再评判观感、只信任经过验证的度量、先核实评审意见再投入一轮迭代，并在收益递减时停止。</span></li>
+              <li><span class="en">A spec-driven variant, rayloop-spec, carries the user's locked constraints (engine, versions, budgets) through verbatim.</span><span class="zh">另有规格驱动版 rayloop-spec，把用户锁定的约束（引擎、版本、预算等）原样贯彻到底。</span></li>
+            </ul>
+            <div class="btns">
+              <a class="btn" href="https://github.com/rayyangxinrui/rayloop-skills" target="_blank" rel="noopener">RayLoop Skills ↗</a>
+              <a class="btn ghost" href="https://github.com/rayyangxinrui/hero-shooting" target="_blank" rel="noopener">Hero Shooting ↗</a>
+            </div>
+          </article>
+          <article class="scard">
+            <p class="kicker"><span class="en">TapTap Maker Skill · Built for Horror Livestream</span><span class="zh">TapTap 制造 Skill · 为《恐怖直播》打造</span></p>
+            <h3>scene-assets-pipeline</h3>
+            <p class="s-sub"><span class="en">The 3D asset workflow behind Horror Livestream, written down as a Skill an AI can follow: texture generation, Tripo3D models, asset import and scene assembly, all inside TapTap Maker.</span><span class="zh">把《恐怖直播》背后的 3D 资产流程写成 AI 可以照着执行的 Skill：贴图生成、Tripo3D 建模、资产导入与场景搭建，全部在 TapTap 制造内完成。</span></p>
+            <ul class="blist">
+              <li><span class="en">Two parallel pipelines. Props: plan the asset list, generate four-view references for the user to confirm, then build the full 3D model and import it. Environments: batch-generate tileable textures and set up PBR materials.</span><span class="zh">两条并行管线。道具管线：规划资产清单，生成正背左右四视图交由用户确认，再生成完整 3D 模型并导入。环境管线：批量生成可平铺贴图并配置 PBR 材质。</span></li>
+              <li><span class="en">Strict naming and folder rules, prompt templates, and user checkpoints at key steps, so the next 3D project doesn't start from zero.</span><span class="zh">严格的命名规范与目录结构、提示词模板，并在关键节点引入用户确认，下一个 3D 项目不必从零搭流程。</span></li>
+              <li><span class="en">TapTap featured the workflow in an official developer interview.</span><span class="zh">这套流程被 TapTap 官方开发者访谈专题报道。</span></li>
+            </ul>
+            <div class="btns">
+              <a class="btn" href="https://maker.taptap.cn/skills/@ray/scene-assets-pipeline" target="_blank" rel="noopener"><span class="en">View the Skill</span><span class="zh">查看 Skill</span> ↗</a>
+              <a class="btn ghost" href="https://www.taptap.cn/moment/826851717436932575" target="_blank" rel="noopener"><span class="en">Developer interview</span><span class="zh">开发者访谈</span> ↗</a>
+            </div>
+          </article>
+        </div>
+        <a class="next-cue" href="#/about"><span>▼</span><span class="en">Next: About</span><span class="zh">下一节：关于我</span></a>
+      </section>
+
+      <section class="part" id="p-about" data-part="about" aria-labelledby="about-h">
+        <p class="kicker"><span class="en">Profile</span><span class="zh">个人简介</span></p>
+        <h2 class="h1" id="about-h" tabindex="-1"><span class="en">About</span><span class="zh">关于我</span></h2>
+        <div class="about">
+          <div class="card">
+            <img src="img/ray-logo.png" alt="" width="994" height="719">
+            <h2>Ray Yang</h2>
+            <p class="role">杨欣睿 · <span class="en">Game Designer</span><span class="zh">游戏设计师</span></p>
+            <dl>
+              <div><dt><span class="en">School</span><span class="zh">学校</span></dt><dd><span class="en">NYU Game Center, Bachelor's in Game Design, Class of 2028</span><span class="zh">纽约大学 Game Center 游戏设计本科，2028 届</span></dd></div>
+              <div><dt><span class="en">Based in</span><span class="zh">所在地</span></dt><dd><span class="en">New York</span><span class="zh">纽约</span></dd></div>
+              <div><dt><span class="en">Focus</span><span class="zh">方向</span></dt><dd><span class="en">Gameplay systems · AI-assisted development</span><span class="zh">玩法系统 · AI 辅助开发</span></dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="bio"><span class="en">I'm Ray Yang, a Game Design student at NYU Game Center. My work spans horror, strategy, roguelike and local co-op games, from solo releases on TapTap to game jam projects I led. I'm passionate about building games that reach real players, and about AI workflows that help small teams ship high-quality games faster.</span><span class="zh">我是杨欣睿，纽约大学 Game Center 游戏设计专业学生。作品涵盖恐怖、策略、Roguelike 与本地合作等类型，既有在 TapTap 上线的独立项目，也有我带队完成的 Game Jam 作品。我希望持续打造真正被玩家喜爱的游戏，并通过 AI 工作流帮助小团队更高效地做出高质量作品。</span></p>
+            <h3 class="kicker sub-h"><span class="en">Skills</span><span class="zh">技能</span></h3>
+            <dl class="skills">
+              <div><dt><span class="en">Engines &amp; code</span><span class="zh">引擎与编程</span></dt><dd>Unity · Unreal Engine · C# · Python</dd></div>
+              <div><dt><span class="en">AI &amp; tools</span><span class="zh">AI 与工具</span></dt><dd>Claude Code · Codex · TapTap Maker · Tripo · Seedance</dd></div>
+              <div><dt><span class="en">Art &amp; design</span><span class="zh">美术与设计</span></dt><dd>Maya · 3ds Max · Substance 3D Painter · Photoshop · Figma</dd></div>
+            </dl>
+          </div>
+        </div>
+        <a class="next-cue" href="#/contact"><span>▼</span><span class="en">Next: Contact</span><span class="zh">下一节：联系方式</span></a>
+      </section>
+
+      <section class="part" id="p-contact" data-part="contact" aria-labelledby="contact-h">
+        <p class="kicker"><span class="en">Get in touch</span><span class="zh">保持联系</span></p>
+        <h2 class="h1" id="contact-h" tabindex="-1"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+        <p class="c-note"><span class="en">I'm always happy to talk about game design, AI-assisted development, or a project you're working on.</span><span class="zh">欢迎就游戏设计、AI 辅助开发或合作项目与我交流。</span></p>
+        <div class="mail"><a id="mail" href="mailto:xy3121@nyu.edu"><span id="addr">xy3121@nyu.edu</span></a></div>
+        <div class="elsewhere">
+          <button class="btn" type="button" id="copy"><span class="en">Copy email</span><span class="zh">复制邮箱</span></button>
+          <a class="btn ghost" href="https://github.com/rayyangxinrui" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn ghost" href="#/"><span class="en">Back to menu</span><span class="zh">回到主菜单</span></a>
+        </div>
+        <footer><span>© 2026 Ray Yang · 杨欣睿</span><span>New York</span></footer>
+      </section>
     </div>
   </section>
 
   <!-- DETAIL -->
   <section class="screen" id="s-detail" aria-labelledby="d-title"></section>
-
-  <!-- ABOUT -->
-  <section class="screen" id="s-about" aria-labelledby="about-h">
-    <div class="inner">
-      <p class="kicker"><span class="en">Profile</span><span class="zh">个人简介</span></p>
-      <h2 class="h1" id="about-h"><span class="en">About</span><span class="zh">关于我</span></h2>
-      <div class="about">
-        <div class="card">
-          <img src="img/ray-logo.png" alt="" width="994" height="719">
-          <h2>Ray Yang</h2>
-          <p class="role">杨欣睿 · <span class="en">Game Designer</span><span class="zh">游戏设计师</span></p>
-          <dl>
-            <div><dt><span class="en">School</span><span class="zh">学校</span></dt><dd><span class="en">NYU Game Center, Bachelor's in Game Design, Class of 2028</span><span class="zh">纽约大学 Game Center 游戏设计本科，2028 届</span></dd></div>
-            <div><dt><span class="en">Based in</span><span class="zh">所在地</span></dt><dd><span class="en">New York</span><span class="zh">纽约</span></dd></div>
-            <div><dt><span class="en">Focus</span><span class="zh">方向</span></dt><dd><span class="en">Gameplay systems · AI-assisted development</span><span class="zh">玩法系统 · AI 辅助开发</span></dd></div>
-          </dl>
-        </div>
-        <div>
-          <p class="bio"><span class="en">I'm Ray Yang, a Game Design student at NYU Game Center. My work spans horror, strategy, roguelike and local co-op games, from solo releases on TapTap to game jam projects I led. I'm passionate about building games that reach real players, and about AI workflows that help small teams ship high-quality games faster.</span><span class="zh">我是杨欣睿，纽约大学 Game Center 游戏设计专业学生。作品涵盖恐怖、策略、Roguelike 与本地合作等类型，既有在 TapTap 上线的独立项目，也有我带队完成的 Game Jam 作品。我希望持续打造真正被玩家喜爱的游戏，并通过 AI 工作流帮助小团队更高效地做出高质量作品。</span></p>
-          <h3 class="kicker sub-h"><span class="en">Skills</span><span class="zh">技能</span></h3>
-          <dl class="skills">
-            <div><dt><span class="en">Engines &amp; code</span><span class="zh">引擎与编程</span></dt><dd>Unity · Unreal Engine · C# · Python</dd></div>
-            <div><dt><span class="en">AI &amp; tools</span><span class="zh">AI 与工具</span></dt><dd>Claude Code · Codex · TapTap Maker · Tripo · Seedance</dd></div>
-            <div><dt><span class="en">Art &amp; design</span><span class="zh">美术与设计</span></dt><dd>Maya · 3ds Max · Substance 3D Painter · Photoshop · Figma</dd></div>
-          </dl>
-          <h3 class="kicker sub-h"><span class="en">Tools I've built</span><span class="zh">我搭建的工具</span></h3>
-          <div class="tools">
-            <a href="https://github.com/rayyangxinrui/rayloop-skills" target="_blank" rel="noopener"><b>RayLoop Skills</b><p><span class="en">An AI agent loop that builds a game, reviews it independently, compares versions and stops once further rounds stop paying off. Refined over 7 rounds of testing.</span><span class="zh">让 AI Agent 生成游戏、独立评审、A/B 比较并持续迭代，在收益递减时自动停止。经过 7 轮测试打磨。</span></p><span aria-hidden="true">↗</span></a>
-            <a href="https://maker.taptap.cn/skills/@ray/scene-assets-pipeline" target="_blank" rel="noopener"><b>scene-assets-pipeline</b><p><span class="en">A TapTap Maker Skill chaining texture generation, Tripo3D models, asset import and scene assembly. Built for Horror Livestream.</span><span class="zh">串联贴图生成、Tripo3D 建模、资产导入与场景搭建的 TapTap Maker Skill，为《恐怖直播》打造。</span></p><span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/rayyangxinrui/hero-shooting" target="_blank" rel="noopener"><b>Hero Shooting</b><p><span class="en">A Three.js hero shooter generated from a single prompt; the test bed for RayLoop.</span><span class="zh">由单条提示词生成的 Three.js 英雄射击游戏，RayLoop 的测试项目。</span></p><span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="screen" id="s-contact" aria-labelledby="contact-h">
-    <div class="inner">
-      <p class="kicker"><span class="en">Get in touch</span><span class="zh">保持联系</span></p>
-      <h2 class="h1" id="contact-h"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
-      <p class="c-note"><span class="en">I'm always happy to talk about game design, AI-assisted development, or a project you're working on.</span><span class="zh">欢迎就游戏设计、AI 辅助开发或合作项目与我交流。</span></p>
-      <div class="mail"><a id="mail" href="mailto:xy3121@nyu.edu"><span id="addr">xy3121@nyu.edu</span></a></div>
-      <div class="elsewhere">
-        <button class="btn" type="button" id="copy"><span class="en">Copy email</span><span class="zh">复制邮箱</span></button>
-        <a class="btn ghost" href="https://github.com/rayyangxinrui" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <footer><span>© 2026 Ray Yang · 杨欣睿</span><span>New York</span></footer>
-    </div>
-  </section>
 </main>
 
 <div class="legend" id="legend" aria-hidden="true"></div>
@@ -371,6 +420,8 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       did:[
         ['Designed the core loop: explore the basement, collect batteries, power the elevator and escape. Barricades and live chat comments put pressure on both resources and the chase.','设计“探索地下室—收集电池—启动电梯逃离”核心循环，用木板封路和直播弹幕同时制造资源压力和追逐压力。'],
         ['Built <a href="https://maker.taptap.cn/skills/@ray/scene-assets-pipeline" target="_blank" rel="noopener">scene-assets-pipeline</a>, a TapTap Maker Skill that chains texture generation, Tripo3D models, asset import and scene assembly, to make the game’s 3D spaces.','为游戏的 3D 场景搭建了 <a href="https://maker.taptap.cn/skills/@ray/scene-assets-pipeline" target="_blank" rel="noopener">scene-assets-pipeline</a>：一个串联贴图生成、Tripo3D 建模、资产导入与场景搭建的 TapTap Maker Skill。'],
+        ['Designed the encounters around exploring, hiding, luring and escaping: avoid the stone monster, barricade paths with boards, smash glass bottles to draw monsters away, switch lights to attract different monster types, and pick up immunity items.','围绕“探索、躲避、引导、逃脱”设计遭遇：躲避石头人，用木板封路、砸玻璃瓶引怪、开关灯吸引不同类型的怪物，并拾取免疫道具。'],
+        ['Kept the map to a single-floor grid with no irregular rooms or extra levels, so routes, prop placement and monster pathing stay readable and quick to iterate.','地图采用统一的单层网格结构，避免不规则房间和多层空间，让路线、道具摆放和怪物移动逻辑清晰可控，便于快速迭代。'],
         ['TapTap covered how the game was made in an official developer interview.','TapTap 官方开发者访谈专题报道了这款游戏的制作过程。']
       ],
       gallery:['img/horror-banner.jpg','img/horror-interview.jpg'],
@@ -414,7 +465,9 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       context:['Global Game Jam 2026, New York; 48 hours with a Chinese–American team','2026 Global Game Jam 纽约站；与中美混合团队 48 小时完成'],
       stat:['Honorable Mention','Best Experiment, GGJ New York','荣誉提名','GGJ 纽约站 Best Experiment'],
       did:[
-        ['Split one body across four players: head, hands, legs and balance. Nobody can move the disguise alone.','把一个身体拆给四名玩家：头、手、腿和平衡。谁也没法单独让这身伪装动起来。'],
+        ['Premise: a logging company is about to cut down the rainforest, so four parrots in a trench coat infiltrate its fundraiser to confront the CEO face to face.','故事设定：伐木公司即将砍掉雨林，四只鹦鹉穿上一件风衣，混进公司的募捐晚会，要与 CEO 当面对质。'],
+        ['Split one body across four players: the head steers the camera and direction, each arm has its own controls for reaching and interacting, and the legs walk while keeping the crew balanced. Nobody can move the disguise alone.','把一个身体拆给四名玩家：头部控制镜头与方向，左右手各自操作伸手和交互，腿部负责前进并保持整体平衡。谁也没法单独让这身伪装动起来。'],
+        ['Players swap masks in the bathroom to pass as different guests.','玩家可以在洗手间换上不同的面具，伪装成不同的宾客。'],
         ['Implemented physics-based walking, the disguise system, clue collection and multiple endings.','实现物理行走、伪装系统、线索收集和多结局。']
       ],
       gallery:[],
@@ -428,7 +481,8 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       context:['Personal project','个人项目'],
       stat:['7 puzzles','across 4 compact levels','7 个谜题','分布在 4 个箱庭关卡'],
       did:[
-        ['Built a dual-view puzzle game around a selfie-stick camera.','围绕自拍杆镜头做了一款双视角解谜游戏。'],
+        ['Built a first-person puzzle game where a selfie stick is the main tool: scroll to extend it, click to take a shot, and use the second viewpoint to find hidden messages.','做了一款以自拍杆为核心工具的第一人称解谜游戏：滚轮伸缩自拍杆，左键拍照，借第二个视角发现隐藏信息。'],
+        ['Designed each level around a perspective shift that challenges how players read the space.','每个关卡都围绕一次视角转换来设计，挑战玩家对空间的理解。'],
         ['Made four compact levels holding seven spatial puzzles.','完成 4 个箱庭关卡和 7 个空间谜题。']
       ],
       gallery:[],
@@ -439,11 +493,12 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       year:'2024', genre:['3D pinball','3D 弹球'], platform:'PC',
       tagline:['A wolf ball and a sheep ball share one table, and the tools change size.','狼球和羊球同台，道具还能变大变小。'],
       role:['Lead designer and lead programmer','主策划、主程序'],
-      context:['GMTK Game Jam 2024','2024 GMTK Game Jam'],
+      context:['GMTK Game Jam 2024; a team of six','2024 GMTK Game Jam；六人团队'],
       stat:['Top 20%','GMTK Game Jam 2024','前 20%','2024 GMTK Game Jam'],
       did:[
-        ['Designed scoring around two balls, a wolf and a sheep, on the same table.','围绕同台的狼球和羊球设计双球积分。'],
-        ['Designed and programmed tools the player can scale up and down mid-play.','设计并实现可在游戏中放大缩小的道具。']
+        ['Designed opposite scoring rules for two balls on one table: the Sheep Ball gains points in positive holes, while the Wolf Ball loses points there and is only safe in negative pits.','为同台的两颗球设计相反的计分规则：羊球进正分洞得分，狼球进正分洞反而扣分，只有落入负分坑才安全。'],
+        ['Designed and programmed placeable tools the player scales with the mouse as the ball approaches, steering it toward the best path.','设计并实现可自由摆放的道具，玩家在球靠近时用鼠标缩放道具，引导球走向最佳路线。'],
+        ['Built levels from simple to complex, plus a level editor so players can make and share their own.','关卡由简到难，并提供关卡编辑器，玩家可以自制关卡并分享。']
       ],
       gallery:['img/sheep-banner.jpg'],
       links:[['https://ppppwuhu.itch.io/street-sheep-ball','Play on itch.io','在 itch.io 试玩',1]] }
@@ -537,7 +592,7 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
   }
   var work = Selector(slotsEl, Array.prototype.slice.call(slotsEl.querySelectorAll('.slot')), function(i){
     renderPreview(i);
-    if(current === 'work') setBg(GAMES[i].cover);
+    if(current === 'main') setBg(GAMES[i].cover);
   });
 
   /* ---------- detail ---------- */
@@ -565,66 +620,97 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       '</nav></div>';
   }
 
-  /* ---------- router ---------- */
-  var screens = {title:'s-title', work:'s-work', detail:'s-detail', about:'s-about', contact:'s-contact'};
-  var current = null, currentGame = null;
+  /* ---------- router ----------
+     #/                 title screen
+     #/work #/skills #/about #/contact   one long page, scrolled to that part
+     #/work/<id>        a project */
+  var screens = {title:'s-title', main:'s-main', detail:'s-detail'};
+  var PARTS = ['work','skills','about','contact'];
+  var NAMES = {work:['Selected Work','作品'], skills:['AI Skills','AI Skills'], about:['About','关于我'], contact:['Contact','联系方式']};
+  var current = null, currentGame = null, part = 'work', lastGame = null;
   var crumbs = document.getElementById('crumbs'), legend = document.getElementById('legend');
   var KEYS = {
     title:[['↑↓','Select','选择'],['Enter','Confirm','确认']],
-    work:[['↑↓','Select','选择'],['Enter','Open','打开'],['Esc','Back','返回']],
-    detail:[['← →','Prev / Next','上一个 / 下一个'],['Esc','Back','返回']],
-    about:[['Esc','Back','返回']], contact:[['Esc','Back','返回']]
+    main:[['↑↓','Select / Scroll','选择 / 滚动'],['Enter','Open','打开'],['Esc','Menu','主菜单']],
+    detail:[['← →','Prev / Next','上一个 / 下一个'],['Esc','Back','返回']]
   };
   function parse(){
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var m = h.match(/^work\/([\w-]+)/);
     if(m && byId[m[1]]) return {s:'detail', g:byId[m[1]]};
     if(byId[h]) return {s:'detail', g:byId[h]};
-    if(h === 'work' || h === 'about' || h === 'contact') return {s:h};
+    if(PARTS.indexOf(h) > -1) return {s:'main', p:h};
     return {s:'title'};
   }
   function setCrumbs(){
     var c = '<a href="#/">' + L('Menu','主菜单') + '</a>';
-    if(current === 'work' || current === 'detail') c += '<i>/</i>' + (current === 'detail' ? '<a href="#/work">' : '<b>') + L('Selected Work','作品') + (current === 'detail' ? '</a>' : '</b>');
-    if(current === 'detail') c += '<i>/</i><b>' + L(esc(currentGame.short[0]), esc(currentGame.short[1])) + '</b>';
-    if(current === 'about') c += '<i>/</i><b>' + L('About','关于我') + '</b>';
-    if(current === 'contact') c += '<i>/</i><b>' + L('Contact','联系方式') + '</b>';
+    if(current === 'main') c += '<i>/</i><b>' + L(NAMES[part][0], NAMES[part][1]) + '</b>';
+    if(current === 'detail') c += '<i>/</i><a href="#/work">' + L('Selected Work','作品') + '</a><i>/</i><b>' + L(esc(currentGame.short[0]), esc(currentGame.short[1])) + '</b>';
     crumbs.innerHTML = c;
   }
   function setTitle(){
     var t = 'Ray Yang';
     if(current === 'detail') t = currentGame.short[zh() ? 1 : 0] + ' · Ray Yang';
-    else if(current === 'work') t = (zh() ? '作品' : 'Selected Work') + ' · Ray Yang';
-    else if(current === 'about') t = (zh() ? '关于我' : 'About') + ' · Ray Yang';
-    else if(current === 'contact') t = (zh() ? '联系方式' : 'Contact') + ' · Ray Yang';
+    else if(current === 'main') t = NAMES[part][zh() ? 1 : 0] + ' · Ray Yang';
     document.title = t;
+  }
+  function partEl(p){ return document.getElementById('p-' + p); }
+  function scrollToPart(p, smooth){
+    var top = p === 'work' ? 0 : partEl(p).getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({top:top, behavior:smooth && !reduce ? 'smooth' : 'auto'});
   }
   function route(){
     var r = parse(), prev = current;
     current = r.s; currentGame = r.g || null;
     Object.keys(screens).forEach(function(k){ document.getElementById(screens[k]).classList.toggle('on', k === current); });
     body.setAttribute('data-screen', current);
-    if(current === 'detail') renderDetail(currentGame);
     if(current === 'title') startMontage(); else stopMontage();
-    if(current === 'work'){
-      if(prev === 'detail' && currentGame === null && lastGame) work.select(lastGame.i); else work.select(work.i);
-      setBg(GAMES[work.i].cover);
-    }
-    if(current === 'detail'){ lastGame = currentGame; work.i = currentGame.i; setBg(currentGame.cover); }
-    if(current === 'about' || current === 'contact') setBg(GAMES[work.i].cover);
-    setCrumbs(); setTitle();
     legend.innerHTML = KEYS[current].map(function(k){ return '<span><kbd>' + k[0] + '</kbd>' + L(k[1], k[2]) + '</span>'; }).join('');
-    window.scrollTo(0, 0);
-    // put keyboard focus somewhere sensible on the new screen
-    if(prev !== null){
-      if(current === 'title') menu.select(menu.i, true);
-      else if(current === 'work') work.select(work.i, true);
-      else if(current === 'detail'){ var t = document.getElementById('d-title'); if(t) t.focus({preventScroll:true}); }
+    if(current === 'detail'){
+      renderDetail(currentGame); lastGame = currentGame; work.i = currentGame.i; setBg(currentGame.cover);
+      window.scrollTo(0, 0);
+      if(prev !== null){ var t = document.getElementById('d-title'); if(t) t.focus({preventScroll:true}); }
+    } else if(current === 'main'){
+      part = r.p;
+      var fromDetail = prev === 'detail';
+      if(fromDetail && lastGame) work.select(lastGame.i); else work.select(work.i);
+      setBg(GAMES[work.i].cover);
+      requestAnimationFrame(function(){
+        work.place();
+        if(fromDetail && part === 'work' && lastGame){
+          // land back on the save file you came from
+          window.scrollTo(0, 0); work.items[lastGame.i].focus({preventScroll:false});
+        } else {
+          scrollToPart(part, prev === 'main');
+          if(prev !== null && prev !== 'main'){ if(part === 'work') work.items[work.i].focus({preventScroll:true}); else partEl(part).querySelector('.h1').focus({preventScroll:true}); }
+        }
+      });
+    } else {
+      window.scrollTo(0, 0);
+      if(prev !== null) menu.select(menu.i, true);
     }
+    setCrumbs(); setTitle();
     requestAnimationFrame(function(){ menu.place(); work.place(); });
   }
-  var lastGame = null;
   window.addEventListener('hashchange', route);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#/"]'); if(!a || current !== 'main') return;
+    var h = a.getAttribute('href').slice(2);
+    if(PARTS.indexOf(h) > -1 && location.hash === '#/' + h){ e.preventDefault(); scrollToPart(h, true); }
+  });
+
+  // as the long page scrolls, the breadcrumb, title and address follow the part in view
+  function trackPart(){
+    if(current !== 'main') return;
+    var line = window.innerHeight * .4, seen = 'work';
+    PARTS.forEach(function(p){ if(partEl(p).getBoundingClientRect().top < line) seen = p; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) seen = 'contact';
+    if(seen !== part){
+      part = seen; setCrumbs(); setTitle();
+      try{ history.replaceState(null, '', '#/' + part); }catch(e){}
+    }
+  }
+  window.addEventListener('scroll', trackPart, {passive:true});
 
   /* ---------- keyboard ---------- */
   function go(h){ location.hash = h; }
@@ -636,16 +722,23 @@ footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display
       else if(k === 'ArrowUp'){ e.preventDefault(); menu.select(menu.i - 1, true); }
       else if((k === 'Enter' || k === ' ') && !e.target.closest('.mi, .lang')){ e.preventDefault(); menu.items[menu.i].click(); }
       else if((k === 'ArrowLeft' || k === 'ArrowRight') && menu.items[menu.i].id === 'langItem'){ e.preventDefault(); chooseLang(zh() ? 'en' : 'zh'); }
-    } else if(current === 'work'){
-      if(k === 'ArrowDown'){ e.preventDefault(); work.select(work.i + 1, true); }
-      else if(k === 'ArrowUp'){ e.preventDefault(); work.select(work.i - 1, true); }
-      else if(k === 'Enter' && !e.target.closest('a,button')){ e.preventDefault(); work.items[work.i].click(); }
-      else if(k === 'Escape' || k === 'Backspace'){ e.preventDefault(); go('#/'); }
+    } else if(current === 'main'){
+      var onSlot = e.target.closest && e.target.closest('.slot');
+      if(onSlot && k === 'ArrowDown'){
+        e.preventDefault();
+        if(work.i < work.items.length - 1) work.select(work.i + 1, true);
+        else { onSlot.blur(); go('#/skills'); }          // past the last save file: carry on down the page
+      } else if(onSlot && k === 'ArrowUp'){
+        e.preventDefault();
+        if(work.i > 0) work.select(work.i - 1, true); else { onSlot.blur(); window.scrollTo({top:0, behavior:reduce ? 'auto' : 'smooth'}); }
+      } else if(!onSlot && k === 'ArrowDown' && part === 'work' && window.scrollY < 40 && !e.target.closest('a,button')){
+        e.preventDefault(); work.select(work.i, true);
+      } else if(k === 'Escape' || (k === 'Backspace' && !onSlot)){ e.preventDefault(); go('#/'); }
     } else if(current === 'detail'){
       if(k === 'ArrowRight'){ e.preventDefault(); go('#/work/' + GAMES[(currentGame.i + 1) % GAMES.length].id); }
       else if(k === 'ArrowLeft'){ e.preventDefault(); go('#/work/' + GAMES[(currentGame.i + GAMES.length - 1) % GAMES.length].id); }
       else if(k === 'Escape' || k === 'Backspace'){ e.preventDefault(); go('#/work'); }
-    } else if(k === 'Escape' || k === 'Backspace'){ e.preventDefault(); go('#/'); }
+    }
   });
 
   /* ---------- language: the visitor's choice wins, else the browser's ---------- */
