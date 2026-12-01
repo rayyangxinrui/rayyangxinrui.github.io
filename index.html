@@ -84,12 +84,16 @@ body[data-lang="zh"] .lede{max-width:22em}
 .head h2{font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:800}
 .head .marker{font-size:clamp(17px,1.6vw,21px);transform:rotate(-3deg)}
 
-/* the wall of stickers */
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,6vw,80px) clamp(28px,4vw,56px);padding-bottom:30px}
-.stk{position:relative;display:block;text-decoration:none;color:inherit;--dx:0px;--dy:0px;
-  transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg));transition:transform .45s var(--spring);-webkit-tap-highlight-color:transparent}
-.wall .stk:nth-child(3n+2){margin-top:46px}
-.wall .stk:nth-child(3n){margin-top:16px}
+/* the wall: a loose collage on a sheet of grid paper. Every sticker (and the logo) can be dragged. */
+.drg{translate:var(--dx,0px) var(--dy,0px)}
+.fine .drg{cursor:grab}
+.drg.drag{cursor:grabbing;z-index:20!important}
+.wall{position:relative;padding:10px 0 40px}
+.wall::before{content:"";position:absolute;inset:-30px calc(-1 * var(--gl)) 0;pointer-events:none;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);opacity:.55}
+.stk{position:relative;display:block;text-decoration:none;color:inherit;rotate:var(--r,0deg);
+  transition:rotate .45s var(--spring),transform .45s var(--spring);-webkit-tap-highlight-color:transparent}
 .face{position:relative;display:block;border:10px solid #fff;border-radius:18px;background:#fff;
   box-shadow:7px 7px 0 var(--purple),0 14px 28px rgba(0,0,0,.14)}
 .face .pic{display:block;border-radius:9px;overflow:hidden;aspect-ratio:16/10;background:#ddd}
@@ -98,21 +102,60 @@ body[data-lang="zh"] .lede{max-width:22em}
 .face::before,.face::after{content:"";position:absolute;right:-10px;bottom:-10px;width:var(--p,0px);height:var(--p,0px);transition:width .35s var(--ease),height .35s var(--ease);pointer-events:none}
 .face::before{background:linear-gradient(to top left,var(--paper) 50%,transparent 50%)}
 .face::after{background:linear-gradient(to top left,transparent 50%,#fdfcf9 50%,#d6d1c5 100%);filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.18))}
-.tag{position:absolute;left:-8px;bottom:-30px;max-width:calc(100% - 10px);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 13px 9px;transform:rotate(calc(var(--r,0deg) * -1.6));box-shadow:3px 3px 0 var(--ink)}
+/* a strip of masking tape holding the sticker down */
+.strip{position:absolute;z-index:3;top:-15px;left:var(--tx,30%);width:92px;height:28px;rotate:var(--tr,-5deg);background:rgba(255,255,255,.62);box-shadow:0 1px 3px rgba(0,0,0,.1);
+  clip-path:polygon(0 8%,5% 0,10% 10%,15% 0,20% 8%,80% 0,85% 9%,90% 0,95% 10%,100% 2%,100% 92%,95% 100%,90% 90%,85% 100%,80% 92%,20% 100%,15% 90%,10% 100%,5% 92%,0 100%)}
+/* starburst badge with the number that matters */
+.badge{position:absolute;z-index:4;right:-22px;top:-26px;width:clamp(78px,7.4vw,96px);aspect-ratio:1;rotate:var(--br,12deg);filter:drop-shadow(4px 4px 0 var(--purple));pointer-events:none;transition:rotate .5s var(--spring),scale .5s var(--spring)}
+.badge > span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:var(--ink);color:var(--paper);text-align:center;line-height:1;clip-path:var(--burst)}
+.badge b{font-size:clamp(16px,1.5vw,20px);font-weight:800;letter-spacing:-.02em}
+.badge small{font-size:clamp(8.5px,.75vw,10px);font-weight:700;letter-spacing:.12em;margin-top:4px;text-transform:uppercase}
+.stk:hover .badge{rotate:calc(var(--br,12deg) - 22deg);scale:1.08}
+.tag{position:absolute;z-index:2;left:-10px;bottom:-34px;max-width:calc(100% - 4px);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 13px 9px;rotate:calc(var(--r,0deg) * -1.4);box-shadow:3px 3px 0 var(--ink)}
 .tag .n{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-3)}
-.tag .t{display:block;font-size:clamp(18px,1.7vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.tag .t{display:block;font-size:clamp(18px,1.7vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .tag .g{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
-.stk:hover,.stk:focus-visible{transform:translate(var(--dx),calc(var(--dy) - 8px)) rotate(calc(var(--r,0deg) * .3));--p:58px;z-index:2}
+.stk:hover,.stk:focus-visible{rotate:calc(var(--r,0deg) * .35);transform:translateY(-8px);--p:58px;z-index:6}
 .stk:hover .face{box-shadow:10px 10px 0 var(--purple),0 24px 40px rgba(0,0,0,.18)}
 .stk:focus-visible{outline:none}
 .stk:focus-visible .face{outline:3px solid var(--ink);outline-offset:6px}
-.stk.drag{transition:none;z-index:5;cursor:grabbing;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r,0deg) * .3)) scale(1.04)}
+.stk.drag{transition:none;transform:scale(1.04)}
 .stk.drag .face{box-shadow:12px 12px 0 var(--purple),0 34px 50px rgba(0,0,0,.24)}
-.fine .stk{cursor:grab}
 /* stickers slap on as the wall comes into view */
-.js .stk .face{transition:opacity .35s,transform .55s var(--spring),box-shadow .3s}
+.js .stk .face,.js .stk .strip,.js .stk .badge{transition:opacity .35s,transform .55s var(--spring),box-shadow .3s,rotate .5s var(--spring),scale .5s var(--spring)}
 .js .stk .tag{transition:opacity .35s .12s,transform .55s var(--spring) .12s}
-.js .stk:not(.in) .face,.js .stk:not(.in) .tag{opacity:0;transform:scale(1.25) rotate(7deg)}
+.js .stk:not(.in) .face,.js .stk:not(.in) .tag,.js .stk:not(.in) .strip,.js .stk:not(.in) .badge{opacity:0;transform:scale(1.25) rotate(7deg)}
+.js .stk .badge{transition-delay:.25s}
+/* desktop: free collage, each sticker placed by hand */
+@media (min-width:981px){
+  .wall{aspect-ratio:1200/1290}
+  .wall .stk{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1)}
+}
+@media (max-width:980px){
+  .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:84px 40px;padding-top:30px}
+  .wall .stk:nth-child(2n){margin-top:50px}
+}
+@media (max-width:640px){
+  .wall{grid-template-columns:1fr;gap:84px}
+  .wall .stk:nth-child(2n){margin-top:0}
+  .wall .stk:nth-child(odd){margin-right:16px}
+  .wall .stk:nth-child(even){margin-left:16px}
+  .badge{right:-8px}
+}
+
+/* hero stickers around the logo */
+.hs{position:absolute;z-index:2}
+.js .hs{animation:slapS .6s var(--spring) both}
+@keyframes slapS{from{opacity:0;scale:1.8}to{opacity:1;scale:1}}
+.hs-1{left:-1%;top:4%;rotate:-9deg;animation-delay:.75s!important}
+.hs-2{right:3%;top:-4%;rotate:11deg;animation-delay:.95s!important}
+.pill{display:block;background:var(--ink);color:var(--paper);font-weight:800;font-size:clamp(13px,1.3vw,17px);letter-spacing:.1em;text-transform:uppercase;padding:9px 16px 10px;border-radius:999px;box-shadow:4px 4px 0 var(--purple);white-space:nowrap}
+.stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(96px,9vw,124px);aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--purple),inset 0 0 0 5px #fff,inset 0 0 0 7px var(--ink);text-align:center;font-weight:800;font-size:clamp(11px,1vw,13.5px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase}
+.stamp b{font-size:1.9em;letter-spacing:-.02em;line-height:1;margin-top:2px}
+.logo-drag{display:block}
+#work{position:relative}
+.wall-note{display:none}
+@media (min-width:981px){.wall-note{display:block;left:calc(var(--gl) + 4%);bottom:9%;rotate:-8deg;font-size:clamp(20px,2vw,26px)}}
 
 /* tools: label-maker tape */
 .tools{border-top:2px solid var(--ink)}
@@ -184,9 +227,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 .pn .next{text-align:right;margin-left:auto}
 
 @media (max-width:980px){
-  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wall .stk:nth-child(n){margin-top:0}
-  .wall .stk:nth-child(2n){margin-top:40px}
   .facts{grid-template-columns:1fr 1fr}
   .facts .fact:last-child{grid-column:1/-1}
 }
@@ -197,8 +237,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   .hero{grid-template-columns:1fr;padding-top:92px;min-height:0;gap:26px}
   .logo{max-width:440px;margin:0 auto}
   .note-me{right:2%;bottom:-4%}
-  .wall{grid-template-columns:1fr;gap:70px}
-  .wall .stk:nth-child(n){margin-top:0}
   .tool{grid-template-columns:1fr auto;gap:10px 16px}
   .tool p{grid-column:1/2;grid-row:2}
   .tool .arr{grid-row:1/3;grid-column:2}
@@ -235,7 +273,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 <main id="top">
   <section class="wrap hero">
     <div class="logo-wrap">
-      <img class="logo" src="img/ray-logo.png" alt="RAY. hand-lettered logo" width="994" height="719">
+      <span class="drg logo-drag"><img class="logo" src="img/ray-logo.png" alt="RAY. hand-lettered logo" width="994" height="719" draggable="false"></span>
+      <span class="drg hs hs-1" aria-hidden="true"><span class="pill"><span class="en">Game designer</span><span class="zh">游戏设计师</span></span></span>
+      <span class="drg hs hs-2" aria-hidden="true"><span class="stamp">NYU<span>Game Center</span><b>'28</b></span></span>
       <span class="note note-me marker" aria-hidden="true"><span class="en">↖ that's me</span><span class="zh">↖ 就是我</span></span>
     </div>
     <div>
@@ -257,6 +297,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       <p class="marker" id="hint"><span class="en">click a sticker to peel it open</span><span class="zh">点一张贴纸，撕开看详情</span></p>
     </div>
     <div class="wall" id="wall"></div>
+    <p class="note wall-note marker" aria-hidden="true"><span class="en">pick one, peel it open ↗</span><span class="zh">挑一张，撕开看 ↗</span></p>
   </section>
 
   <section class="wrap sec" id="tools">
@@ -373,7 +414,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       tagline:['A selfie stick gives you a second point of view, and every puzzle needs both.','自拍杆给你第二个视角，每个谜题都要两个视角一起看。'],
       role:['Solo developer','独立开发'],
       context:['Personal project','个人项目'],
-      stat:['4 × 7','levels, puzzles','4 × 7','个关卡、个谜题'],
+      stat:['7 puzzles','across 4 compact levels','7 个谜题','分布在 4 个箱庭关卡'],
       did:[
         ['Built a dual-view puzzle game around a selfie-stick camera.','围绕自拍杆镜头做了一款双视角解谜游戏。'],
         ['Made four compact levels holding seven spatial puzzles.','完成 4 个箱庭关卡和 7 个空间谜题。']
@@ -397,38 +438,65 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   ];
   var byId = {}; GAMES.forEach(function(g, i){ g.i = i; byId[g.id] = g; });
 
-  /* wall */
+  /* wall: where each sticker sits on the desktop collage, its tape, its badge, and the line on its label */
+  var LOOK = {
+    'horror-livestream':      {x:'1%',  y:'3%',  w:'47%', r:-4,  z:2, tx:'34%', tr:-6, br:14,  badge:['30K','players','3万','玩家'],
+                               meta:['First-person 3D horror · Solo','第一人称 3D 恐怖 · 独立开发']},
+    'consciousness-overflow': {x:'55%', y:'0%',  w:'42%', r:3.5, z:1, tx:'40%', tr:4,  br:-10, badge:['21K','players','2.1万','玩家'],
+                               meta:['Space strategy · Team lead','太空策略 · 团队负责人']},
+    'coin-toss-journey':      {x:'61%', y:'36%', w:'35%', r:-2.5,z:3, tx:'22%', tr:-3, br:9,   badge:['5K','players','5千','玩家'],
+                               meta:['Ricochet roguelike · Solo','弹射 Roguelike · 独立开发']},
+    'mask':                   {x:'5%',  y:'40%', w:'39%', r:5,   z:2, tx:'44%', tr:3,  br:-14, badge:['GGJ','NYC award','GGJ','纽约站提名'],
+                               meta:['4-player co-op · Lead designer','四人合作解谜 · 主策划']},
+    'another-eye':            {x:'34%', y:'68%', w:'31%', r:-6,  z:4, tx:'28%', tr:-8, br:10,  badge:['7','puzzles','7','个谜题'],
+                               meta:['First-person puzzle · Solo','第一人称解谜 · 独立开发']},
+    'street-sheep-ball':      {x:'68%', y:'70%', w:'29%', r:4,   z:3, tx:'36%', tr:5,  br:-8,  badge:['TOP 20%','GMTK','前20%','GMTK'],
+                               meta:['3D pinball · Lead designer','3D 弹球 · 主策划']}
+  };
+  // a 12-point starburst, shared by every badge
+  var burst = 'polygon(' + Array.apply(null, Array(24)).map(function(_, i){
+    var a = i * Math.PI / 12, rr = i % 2 ? 41 : 50;
+    return (50 + rr * Math.sin(a)).toFixed(1) + '% ' + (50 - rr * Math.cos(a)).toFixed(1) + '%';
+  }).join(',') + ')';
+  doc.style.setProperty('--burst', burst);
+
   var wall = document.getElementById('wall');
   wall.innerHTML = GAMES.map(function(g){
-    return '<a class="stk" href="#/' + g.id + '" data-id="' + g.id + '" style="--r:' + g.r + 'deg">' +
+    var k = LOOK[g.id];
+    return '<a class="stk drg" href="#/' + g.id + '" data-id="' + g.id + '" style="--x:' + k.x + ';--y:' + k.y + ';--w:' + k.w + ';--r:' + k.r + 'deg;--z:' + k.z + ';--tx:' + k.tx + ';--tr:' + k.tr + 'deg;--br:' + k.br + 'deg">' +
+      '<span class="strip" aria-hidden="true"></span>' +
       '<span class="face"><span class="pic"><img src="' + g.cover + '" alt="" loading="lazy" draggable="false"></span></span>' +
+      '<span class="badge" aria-hidden="true"><span><b>' + L(k.badge[0], k.badge[2]) + '</b><small>' + L(k.badge[1], k.badge[3]) + '</small></span></span>' +
       '<span class="tag"><span class="n">' + pad(g.i + 1) + (g.year ? ' · ' + g.year : '') + '</span>' +
       '<span class="t">' + L(esc(g.short[0]), esc(g.short[1])) + '</span>' +
-      '<span class="g">' + L(esc(g.genre[0]) + ' · ' + esc(g.stat[0] + ' ' + g.stat[1]), esc(g.genre[1]) + ' · ' + esc(g.stat[2] + ' ' + g.stat[3])) + '</span></span></a>';
+      '<span class="g">' + L(esc(k.meta[0]), esc(k.meta[1])) + '</span></span></a>';
   }).join('');
-  if(fine){ document.getElementById('hint').innerHTML = L('drag them around, click one to peel it open', '可以拖着玩，点一张撕开看详情'); }
+  if(fine){ document.getElementById('hint').innerHTML = L('everything here is a sticker: drag it, or click to peel it open', '这里的一切都是贴纸：拖着玩，或者点开看详情'); }
 
   var stickers = Array.prototype.slice.call(wall.children);
   if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ var s = e.target; setTimeout(function(){ s.classList.add('in'); }, (stickers.indexOf(s) % 3) * 110); io.unobserve(s); } });
-    }, {rootMargin:'0px 0px -10% 0px'});
+      es.forEach(function(e){ if(e.isIntersecting){ var s = e.target; setTimeout(function(){ s.classList.add('in'); }, (stickers.indexOf(s) % 3) * 120); io.unobserve(s); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
     stickers.forEach(function(s){ io.observe(s); });
   } else stickers.forEach(function(s){ s.classList.add('in'); });
 
-  /* drag stickers around (mouse only; touch keeps normal scrolling) */
-  var drag = null, zTop = 3;
-  wall.addEventListener('pointerdown', function(e){
+  /* drag any sticker on the page, the logo included (mouse only; touch keeps normal scrolling) */
+  var drag = null, zTop = 10;
+  document.addEventListener('pointerdown', function(e){
     if(e.pointerType !== 'mouse' || e.button !== 0) return;
-    var s = e.target.closest('.stk'); if(!s) return;
+    var s = e.target.closest('.drg'); if(!s || sheet.contains(s)) return;
     drag = {s:s, id:e.pointerId, x:e.clientX, y:e.clientY, dx:parseFloat(s.dataset.dx || 0), dy:parseFloat(s.dataset.dy || 0), moved:false};
+    if(s.tagName !== 'A') e.preventDefault();
   });
   window.addEventListener('pointermove', function(e){
     if(!drag || e.pointerId !== drag.id) return;
     var mx = e.clientX - drag.x, my = e.clientY - drag.y;
     if(!drag.moved){
       if(Math.hypot(mx, my) < 6) return;
-      drag.moved = true; drag.s.classList.add('drag'); drag.s.style.zIndex = ++zTop;
+      drag.moved = true; drag.s.classList.add('drag');
+      drag.s.style.zIndex = ++zTop; drag.s.style.setProperty('--z', zTop);
+      getSelection && getSelection().removeAllRanges();
     }
     drag.s.style.setProperty('--dx', (drag.dx + mx) + 'px');
     drag.s.style.setProperty('--dy', (drag.dy + my) + 'px');
@@ -439,7 +507,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     if(drag.moved){
       s.dataset.dx = parseFloat(s.style.getPropertyValue('--dx')) || 0;
       s.dataset.dy = parseFloat(s.style.getPropertyValue('--dy')) || 0;
-      s.style.setProperty('--r', (Math.random() * 8 - 4).toFixed(1) + 'deg');
+      if(s.classList.contains('stk')) s.style.setProperty('--r', (Math.random() * 12 - 6).toFixed(1) + 'deg');
       s.classList.remove('drag');
       s.dataset.dragged = '1';
       setTimeout(function(){ delete s.dataset.dragged; }, 50);
@@ -448,11 +516,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   }
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
-  wall.addEventListener('click', function(e){
-    var s = e.target.closest('.stk');
+  document.addEventListener('click', function(e){
+    var s = e.target.closest('.drg');
     if(s && s.dataset.dragged){ e.preventDefault(); e.stopPropagation(); }
   }, true);
-  wall.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if(e.target.closest && e.target.closest('.drg')) e.preventDefault(); });
 
   /* project sheet, routed by #/id so each game has a link of its own */
   var sheet = document.getElementById('sheet'), lastFocus = null, homeTitle = document.title, cameFromHome = false;
@@ -538,7 +606,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     setTitle();
   }
   var saved = null; try{ saved = localStorage.getItem('site-lang'); }catch(e){}
-  setLang(saved === 'zh' ? 'zh' : 'en');
+  // a visitor's own choice wins; otherwise follow the browser's preferred language
+  var auto = 'en', prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for(var li = 0; li < prefs.length; li++){ if(/^zh/i.test(prefs[li])){ auto = 'zh'; break; } if(/^en/i.test(prefs[li])){ break; } }
+  setLang(saved === 'zh' || saved === 'en' ? saved : auto);
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); try{ localStorage.setItem('site-lang', b.dataset.set); }catch(e){} }); });
 
   /* header backdrop */
