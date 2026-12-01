@@ -21,7 +21,8 @@
    the pointer bends the image like water. Quiet type sits on top; everything else stays out of the way. */
 :root{
   color-scheme:dark;
-  --bg:#0B0B0C; --fg:#EEEDEA; --soft:#C8C7C3; --muted:#8C8B88; --faint:#4B4B4D; --line:rgba(238,237,234,.14);
+  /* two colors only: near-black and off-white; every grey is the off-white at lower opacity */
+  --bg:#0B0B0C; --fg:#EEEDEA; --soft:rgba(238,237,234,.82); --muted:rgba(238,237,234,.58); --faint:rgba(238,237,234,.32); --line:rgba(238,237,234,.14);
   --f:"Geist","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
@@ -66,7 +67,7 @@ html{scroll-behavior:smooth}
 .no-gl .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.9),rgba(11,11,12,.2)),linear-gradient(0deg,rgba(11,11,12,.9),transparent 50%)}
 
 .panels{position:absolute;inset:0;z-index:2;pointer-events:none}
-.panel{position:absolute;left:var(--gl);right:var(--gr);bottom:max(48px,9vh);max-width:640px;display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.panel{position:absolute;left:var(--gl);right:var(--gr);bottom:max(40px,8vh);max-width:660px;display:flex;flex-direction:column;gap:16px;pointer-events:none}
 .panel.on{pointer-events:auto}
 .panel{text-shadow:0 1px 24px rgba(0,0,0,.45)}
 .panel .rise{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.24em}
@@ -84,10 +85,14 @@ html{scroll-behavior:smooth}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 .panel .num{color:var(--muted)}
-.panel h2{font-size:clamp(44px,6.6vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:500}
+.panel h2{font-size:clamp(40px,min(6.2vw,11vh),100px);line-height:.92;letter-spacing:-.05em;font-weight:500}
 body[data-lang="zh"] .panel h2{letter-spacing:-.02em}
 .panel .meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--soft)}
-.panel .desc{color:var(--soft);font-weight:300;font-size:clamp(15px,1.25vw,17px);max-width:44ch}
+.panel .desc{color:var(--soft);font-weight:300;font-size:clamp(15px,1.25vw,17px);max-width:46ch}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:14px;line-height:1.5;max-width:52ch}
+.facts dt{color:var(--muted);padding-top:2px}
+.facts dd{margin:0;color:var(--fg)}
+.intro .tally{color:var(--soft)}
 .panel .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 30px}
 .panel .players{display:flex;align-items:baseline;gap:8px}
 .panel .players b{font-weight:400;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -97,10 +102,11 @@ body[data-lang="zh"] .panel h2{letter-spacing:-.02em}
 .panel .links a:hover{border-color:var(--fg)}
 
 .rail{position:absolute;z-index:3;right:var(--gr);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
-.rail button{display:flex;align-items:center;justify-content:flex-end;gap:12px;background:none;border:0;color:var(--faint);cursor:pointer;padding:6px 0;font:400 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:12px;background:none;border:0;color:var(--muted);text-shadow:0 1px 12px rgba(0,0,0,.6);cursor:pointer;padding:6px 0;font:400 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
 .rail button .lbl{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s var(--ease);white-space:nowrap}
 .rail button::after{content:"";width:16px;height:1px;background:currentColor;transition:width .4s var(--ease)}
-.rail button:hover .lbl,.rail button.on .lbl{opacity:1;transform:none}
+.rail button .lbl{opacity:1;transform:none}
+.rail button:hover{color:var(--soft)}
 .rail button.on{color:var(--fg)}
 .rail button.on::after{width:36px}
 .counter{position:absolute;z-index:3;right:var(--gr);bottom:max(48px,9vh);color:var(--muted);font-variant-numeric:tabular-nums}
@@ -155,6 +161,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <a class="brand" href="#reel">Ray Yang<span>杨欣睿</span></a>
   <div class="nav">
     <a href="#reel"><span class="en">Work</span><span class="zh">作品</span></a>
+    <a href="#tools"><span class="en">Tools</span><span class="zh">工具</span></a>
     <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
     <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
     <div class="lang" role="group" aria-label="Language">
@@ -171,58 +178,76 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div class="fallback" aria-hidden="true"></div>
 
     <div class="panels">
-      <div class="panel intro on" data-img="img/overflow-shot1.jpg" data-name-en="Ray Yang" data-name-zh="杨欣睿">
+      <div class="panel intro on" data-img="img/overflow-shot1.jpg" data-name-en="Intro" data-name-zh="简介">
         <span class="rise"><h1>Ray Yang</h1></span>
         <span class="fade cn">杨欣睿</span>
-        <p class="fade d2 lede"><span class="en">Game designer. Studying at NYU Game Center, New York.</span><span class="zh">游戏设计师，就读于纽约大学 Game Center。</span></p>
-        <span class="fade d2 cue mono"><i></i><span class="en">Scroll through six games</span><span class="zh">向下滚动，看六款游戏</span></span>
+        <p class="fade d2 lede"><span class="en">Game designer at NYU Game Center, class of 2028. I design gameplay systems, and I build the AI agent workflows I use to make games.</span><span class="zh">纽约大学 Game Center 游戏设计专业，2028 届。我做玩法系统设计，也搭建用来做游戏的 AI Agent 工作流。</span></p>
+        <p class="fade d2 tally mono"><span class="en">6 games · 54,000+ players · 2 jam awards</span><span class="zh">6 款游戏 · 54,000+ 玩家 · 2 项 Game Jam 奖项</span></p>
+        <span class="fade d2 cue mono"><i></i><span class="en">Scroll for the games</span><span class="zh">向下滚动看作品</span></span>
       </div>
 
       <div class="panel" data-img="img/horror-shot.jpg" data-name-en="Horror Livestream" data-name-zh="恐怖直播">
-        <span class="fade num mono">01 · 2026</span>
+        <span class="fade num mono">01 · 2026 · <span class="en">First-person 3D horror</span><span class="zh">第一人称 3D 恐怖</span></span>
         <span class="rise"><h2><span class="en">Horror Livestream</span><span class="zh">恐怖直播</span></h2></span>
-        <p class="fade meta mono"><span class="en">First-person horror</span><span class="zh">第一人称恐怖</span><span class="en">Solo</span><span class="zh">独立开发</span><span>TapTap</span></p>
-        <p class="fade d2 desc"><span class="en">You're livestreaming from a basement, and chat is watching. Find batteries, get the elevator running, get out.</span><span class="zh">你在地下室直播，弹幕一直在看。找到电池，让电梯重新运转，逃出去。</span></p>
+        <p class="fade desc"><span class="en">You're livestreaming from a basement while chat watches. Collect batteries, barricade doors and stay ahead of the monster until the escape elevator runs.</span><span class="zh">你在地下室直播，弹幕一直在看。收集电池、堵门、躲开怪物，直到逃生电梯重新运转。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Solo: design, programming, and an AI art pipeline built for it</span><span class="zh">独立开发：策划、程序，以及为它搭建的 AI 美术管线</span></dd>
+          <dt class="mono"><span class="en">Context</span><span class="zh">背景</span></dt><dd><span class="en">Released on TapTap; featured in an official developer interview</span><span class="zh">发布于 TapTap；入选官方开发者访谈</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="players"><b>30,000</b><span class="en">players</span><span class="zh">玩家</span></span><span class="links"><a href="https://tap.cn/lclDsDWci" target="_blank" rel="noopener"><span class="en">Play</span><span class="zh">试玩</span> ↗</a><a href="https://www.taptap.cn/moment/826851717436932575" target="_blank" rel="noopener"><span class="en">Interview</span><span class="zh">开发者访谈</span> ↗</a></span></div>
       </div>
 
       <div class="panel" data-img="img/overflow-shot2.jpg" data-name-en="Consciousness Overflow" data-name-zh="意识溢出">
-        <span class="fade num mono">02 · 2026</span>
+        <span class="fade num mono">02 · 2026 · <span class="en">Strategy</span><span class="zh">策略</span> · PC / Android / iOS</span>
         <span class="rise"><h2><span class="en">Consciousness Overflow</span><span class="zh">意识溢出</span></h2></span>
-        <p class="fade meta mono"><span class="en">Strategy</span><span class="zh">策略</span><span class="en">NYU student team · 21 days</span><span class="zh">NYU 学生团队 · 21 天</span><span>PC · Android · iOS</span></p>
-        <p class="fade d2 desc"><span class="en">A virus spreads through the solar system along human shipping lanes. Made for the TapTap Spotlight Game Jam; I produced, designed and programmed.</span><span class="zh">一个病毒程序，沿着人类的航线感染整个太阳系。为 TapTap 聚光灯 GameJam 而做，我负责制作、策划和程序。</span></p>
+        <p class="fade desc"><span class="en">You are a virus spreading along human shipping lanes, with one year to take the solar system. A live simulation of thousands of ships, three economies and a 24-node tech tree.</span><span class="zh">你是一个病毒程序，沿人类航线扩散，一年内感染整个太阳系。数千艘飞船的实时模拟、三套经济系统和 24 节点科技树。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Producer, designer and programmer; led a team of NYU Game Center students</span><span class="zh">制作人、策划、程序；带领 NYU Game Center 学生团队</span></dd>
+          <dt class="mono"><span class="en">Context</span><span class="zh">背景</span></dt><dd><span class="en">TapTap Spotlight Game Jam; shipped on three platforms in 21 days</span><span class="zh">TapTap 聚光灯 GameJam，21 天内三端上线</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="players"><b>19,000</b><span class="en">players</span><span class="zh">玩家</span></span><span class="links"><a href="https://tap.cn/lPs6eqP81" target="_blank" rel="noopener"><span class="en">Play</span><span class="zh">试玩</span> ↗</a></span></div>
       </div>
 
       <div class="panel" data-img="img/coin-shot.jpg" data-name-en="Coin-Toss Journey" data-name-zh="撒币之旅">
-        <span class="fade num mono">03 · 2026</span>
+        <span class="fade num mono">03 · 2026 · <span class="en">Ricochet roguelike</span><span class="zh">弹射 Roguelike</span></span>
         <span class="rise"><h2><span class="en">Coin-Toss Journey</span><span class="zh">撒币之旅</span></h2></span>
-        <p class="fade meta mono"><span>Roguelike</span><span class="en">Solo</span><span class="zh">独立开发</span><span>TapTap</span></p>
-        <p class="fade d2 desc"><span class="en">One shot, and it bounces around the whole room. Upgrades within a run, coins to unlock new characters.</span><span class="zh">一次发射，弹遍全场。局内强化，用金币解锁新角色。</span></p>
+        <p class="fade desc"><span class="en">One shot bounces around the whole room. In-run upgrades and coin-based character unlocks, tuned through updates after launch.</span><span class="zh">一次发射，弹遍全场。局内强化和金币解锁角色，上线后持续更新调优。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Solo, AI-assisted: design and programming</span><span class="zh">独立开发，AI 辅助：策划与程序</span></dd>
+          <dt class="mono"><span class="en">Context</span><span class="zh">背景</span></dt><dd><span class="en">Released on TapTap</span><span class="zh">发布于 TapTap</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="players"><b>5,000</b><span class="en">players</span><span class="zh">玩家</span></span><span class="links"><a href="https://tap.cn/l8kYV1SbQ" target="_blank" rel="noopener"><span class="en">Play</span><span class="zh">试玩</span> ↗</a></span></div>
       </div>
 
       <div class="panel" data-img="img/mask-cover.jpg" data-name-en="M.A.S.K." data-name-zh="M.A.S.K.">
-        <span class="fade num mono">04 · 2026</span>
+        <span class="fade num mono">04 · 2026 · <span class="en">4-player local co-op</span><span class="zh">四人本地合作</span></span>
         <span class="rise"><h2>M.A.S.K.</h2></span>
-        <p class="fade meta mono"><span class="en">Local co-op</span><span class="zh">本地合作</span><span>Global Game Jam · New York</span></p>
-        <p class="fade d2 desc"><span class="en">Four parrots in one trench coat sneak into a fundraiser, each player controlling one part of the body. Honorable Mention for Best Experiment.</span><span class="zh">四只鹦鹉挤在一件风衣里混进募捐晚会，每名玩家控制身体的一部分。获 Best Experiment 荣誉提名。</span></p>
+        <p class="fade desc"><span class="en">Four parrots in one trench coat sneak into a fundraiser. Each player controls the head, hands, legs or balance, so just walking is the puzzle.</span><span class="zh">四只鹦鹉挤在一件风衣里混进募捐晚会。每名玩家分别控制头、手、腿或平衡，光是走路就是谜题。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Lead designer and lead programmer</span><span class="zh">主策划、主程序</span></dd>
+          <dt class="mono"><span class="en">Context</span><span class="zh">背景</span></dt><dd><span class="en">Global Game Jam 2026, New York · 48 hours · Honorable Mention, Best Experiment</span><span class="zh">2026 Global Game Jam 纽约站 · 48 小时 · Best Experiment 荣誉提名</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="links"><a href="https://ray-yangxinrui.itch.io/mask" target="_blank" rel="noopener"><span class="en">Play on itch.io</span><span class="zh">itch.io 试玩</span> ↗</a></span></div>
       </div>
 
       <div class="panel" data-img="img/anothereye-cover.jpg" data-name-en="Another Eye" data-name-zh="Another Eye">
-        <span class="fade num mono">05</span>
+        <span class="fade num mono">05 · <span class="en">First-person puzzle</span><span class="zh">第一人称解谜</span></span>
         <span class="rise"><h2>Another Eye</h2></span>
-        <p class="fade meta mono"><span class="en">First-person puzzle</span><span class="zh">第一人称解谜</span><span class="en">Solo</span><span class="zh">独立开发</span></p>
-        <p class="fade d2 desc"><span class="en">Puzzles solved through a selfie stick's second point of view. Four levels, seven puzzles.</span><span class="zh">借自拍杆的第二视角解谜。四个关卡，七个谜题。</span></p>
+        <p class="fade desc"><span class="en">A selfie stick gives you a second point of view, and every puzzle needs both. Four compact levels, seven spatial puzzles.</span><span class="zh">自拍杆给你第二个视角，每个谜题都要两个视角一起看。四个小关卡，七个空间谜题。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Solo developer</span><span class="zh">独立开发</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="links"><a href="https://ray-yangxinrui.itch.io/another-eye" target="_blank" rel="noopener"><span class="en">Play on itch.io</span><span class="zh">itch.io 试玩</span> ↗</a></span></div>
       </div>
 
       <div class="panel" data-img="img/sheep-cover.jpg" data-name-en="Street Sheep Ball" data-name-zh="Street Sheep Ball">
-        <span class="fade num mono">06 · 2024</span>
+        <span class="fade num mono">06 · 2024 · <span class="en">3D pinball</span><span class="zh">3D 弹球</span></span>
         <span class="rise"><h2>Street Sheep Ball</h2></span>
-        <p class="fade meta mono"><span class="en">3D pinball</span><span class="zh">3D 弹球</span><span>GMTK Game Jam · Top 20%</span></p>
-        <p class="fade d2 desc"><span class="en">A wolf ball and a sheep ball on one table, with tools you can scale. I led design and programming.</span><span class="zh">狼球和羊球同台，配合可缩放的道具。我负责主策划和主程序。</span></p>
+        <p class="fade desc"><span class="en">A wolf ball and a sheep ball share one table, scoring off each other, with tools you can scale up and down.</span><span class="zh">狼球和羊球同台互相计分，配合可放大缩小的道具。</span></p>
+        <dl class="fade d2 facts">
+          <dt class="mono"><span class="en">Role</span><span class="zh">角色</span></dt><dd><span class="en">Lead designer and lead programmer</span><span class="zh">主策划、主程序</span></dd>
+          <dt class="mono"><span class="en">Context</span><span class="zh">背景</span></dt><dd><span class="en">GMTK Game Jam 2024 · Top 20%</span><span class="zh">GMTK Game Jam 2024 · 前 20%</span></dd>
+        </dl>
         <div class="fade d2 foot"><span class="links"><a href="https://ppppwuhu.itch.io/street-sheep-ball" target="_blank" rel="noopener"><span class="en">Play on itch.io</span><span class="zh">itch.io 试玩</span> ↗</a></span></div>
       </div>
     </div>
@@ -245,7 +270,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <section class="block" id="about">
     <h2 class="mono"><span class="en">About</span><span class="zh">关于</span></h2>
     <div>
-      <p class="about-text"><span class="en">I'm Ray. I study game design at NYU Game Center. I've made horror, strategy, roguelike and local co-op games, and lately I build most of them together with AI agents.</span><span class="zh">我是杨欣睿，在纽约大学 Game Center 学游戏设计。做过恐怖、策略、Roguelike 和本地合作游戏，最近大部分游戏都是和 AI Agent 一起做的。</span></p>
+      <p class="about-text"><span class="en">I'm Ray, a game design student at NYU Game Center. I've made horror, strategy, roguelike and local co-op games, solo and in jam teams. I want to keep designing games people actually play, and keep building the AI workflows that let a small team make them.</span><span class="zh">我是杨欣睿，在纽约大学 Game Center 学游戏设计。做过恐怖、策略、Roguelike 和本地合作游戏，有独立开发，也有 Game Jam 团队作品。我想继续做真正有人玩的游戏，也继续搭建让小团队做出这些游戏的 AI 工作流。</span></p>
       <p class="stack">Unity · Unreal Engine · C# · Python · Claude Code · Codex · TapTap Maker · Tripo · Maya · 3ds Max · Substance 3D Painter · Figma</p>
     </div>
   </section>
@@ -380,10 +405,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       '  vec3 c1=vec3(texture2D(t1,cover(u1+vec2(ca,0.),s1)).r,texture2D(t1,cover(u1,s1)).g,texture2D(t1,cover(u1-vec2(ca,0.),s1)).b);',
       '  vec3 c=mix(c0,c1,m);',
       '  float edge=1.-abs(m-.5)*2.;edge=pow(clamp(edge,0.,1.),6.)*step(.001,m)*step(m,.999);',
-      '  c+=vec3(1.,.93,.86)*edge*.35;',
+      '  c+=vec3(.93,.93,.92)*edge*.35;',
       '  float lit=mob>.5?smoothstep(.15,.85,v.y):smoothstep(.1,.95,v.x*.75+v.y*.55);',
       '  c*=mix(.07,.95,lit*lit);',
       '  c*=mix(.55,1.,smoothstep(1.,.86,v.y));',
+      '  if(mob<.5)c*=mix(.3,1.,smoothstep(.97,.74,v.x));',
       '  c+=(h(v*res+fract(time))-.5)*.05;',
       '  gl_FragColor=vec4(c,1.);',
       '}'
@@ -476,6 +502,5 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   });
 })();
 </script>
-
 </body>
 </html>
