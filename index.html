@@ -274,13 +274,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   <section class="wrap hero">
     <div class="logo-wrap">
       <span class="drg logo-drag"><img class="logo" src="img/ray-logo.png" alt="RAY. hand-lettered logo" width="994" height="719" draggable="false"></span>
-      <span class="drg hs hs-1" aria-hidden="true"><span class="pill"><span class="en">Game designer</span><span class="zh">游戏设计师</span></span></span>
-      <span class="drg hs hs-2" aria-hidden="true"><span class="stamp">NYU<span>Game Center</span><b>'28</b></span></span>
       <span class="note note-me marker" aria-hidden="true"><span class="en">↖ that's me</span><span class="zh">↖ 就是我</span></span>
     </div>
     <div>
       <h1>Ray Yang<small>杨欣睿</small></h1>
-      <p class="lede"><span class="en">Game designer at NYU Game Center, class of 2028. I design gameplay systems, and I build the AI agent workflows I make games with.</span><span class="zh">纽约大学 Game Center 游戏设计专业，2028 届。我做玩法系统设计，也搭建自己做游戏用的 AI Agent 工作流。</span></p>
+      <p class="lede"><span class="en">Game Design student at NYU Game Center (Class of 2028), focused on gameplay systems and AI-assisted game development.</span><span class="zh">纽约大学 Game Center 游戏设计专业（2028 届），专注于玩法系统设计与 AI 辅助游戏开发。</span></p>
       <div class="tally">
         <span class="chip"><b>6</b><span class="en">games</span><span class="zh">款游戏</span></span>
         <span class="chip"><b>56,000+</b><span class="en">players</span><span class="zh">玩家</span></span>
@@ -294,10 +292,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   <section class="wrap sec" id="work">
     <div class="head">
       <h2><span class="en">Selected games</span><span class="zh">作品</span></h2>
-      <p class="marker" id="hint"><span class="en">click a sticker to peel it open</span><span class="zh">点一张贴纸，撕开看详情</span></p>
+      <p class="marker" id="hint"><span class="en">Tap a project for details</span><span class="zh">点击项目查看详情</span></p>
     </div>
     <div class="wall" id="wall"></div>
-    <p class="note wall-note marker" aria-hidden="true"><span class="en">pick one, peel it open ↗</span><span class="zh">挑一张，撕开看 ↗</span></p>
   </section>
 
   <section class="wrap sec" id="tools">
@@ -317,7 +314,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       </div>
       <div>
         <h2 class="label" style="margin-bottom:18px"><span class="en">About</span><span class="zh">关于</span></h2>
-        <p class="about-text"><span class="en">I'm Ray, a game design student at NYU Game Center. I've made horror, strategy, roguelike and local co-op games, solo and with jam teams. I want to keep making games people actually play, and keep building the AI workflows that let a small team make them.</span><span class="zh">我是杨欣睿，在纽约大学 Game Center 学游戏设计。做过恐怖、策略、Roguelike 和本地合作游戏，有独立开发，也有 Game Jam 团队作品。我想继续做真正有人玩的游戏，也继续搭建让小团队做出这些游戏的 AI 工作流。</span></p>
+        <p class="about-text"><span class="en">I'm Ray Yang, a Game Design student at NYU Game Center. My work spans horror, strategy, roguelike and local co-op games, from solo releases on TapTap to game jam projects I led. I'm passionate about building games that reach real players, and about AI workflows that help small teams ship high-quality games faster.</span><span class="zh">我是杨欣睿，纽约大学 Game Center 游戏设计专业学生。作品涵盖恐怖、策略、Roguelike 与本地合作等类型，既有在 TapTap 上线的独立项目，也有我带队完成的 Game Jam 作品。我希望持续打造真正被玩家喜爱的游戏，并通过 AI 工作流帮助小团队更高效地做出高质量作品。</span></p>
         <p class="stack">Unity · Unreal Engine · C# · Python · Claude Code · Codex · TapTap Maker · Tripo · Maya · 3ds Max · Substance 3D Painter · Photoshop · Figma</p>
       </div>
     </div>
@@ -471,7 +468,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       '<span class="t">' + L(esc(g.short[0]), esc(g.short[1])) + '</span>' +
       '<span class="g">' + L(esc(k.meta[0]), esc(k.meta[1])) + '</span></span></a>';
   }).join('');
-  if(fine){ document.getElementById('hint').innerHTML = L('everything here is a sticker: drag it, or click to peel it open', '这里的一切都是贴纸：拖着玩，或者点开看详情'); }
+  if(fine){ document.getElementById('hint').innerHTML = L('Click a project for details · stickers are draggable', '点击项目查看详情 · 贴纸可拖动'); }
 
   var stickers = Array.prototype.slice.call(wall.children);
   if('IntersectionObserver' in window && !reduce){
