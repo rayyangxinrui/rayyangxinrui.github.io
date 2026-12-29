@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>广诚物流管理系统 · 访问入口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f7;color:#172d3b;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(90vw,390px);padding:32px 24px;background:#fff;border:1px solid #dde8e6;border-radius:16px;box-shadow:0 10px 34px #18423609}
+h1{font-size:23px;margin:0}p{color:#506473;margin:10px 0 23px;font-size:15px}a{display:block;text-align:center;color:#08775f;text-decoration:none;border:1px solid #c2ded7;padding:12px;border-radius:9px;margin-top:12px}
+#first{background:#08775f;color:white;border-color:#08775f;font-weight:600}
+small{display:block;margin-top:20px;color:#526976;line-height:1.6}
+</style></head>
+<body><main>
+<h1>广诚物流管理系统</h1>
+<p id="message" role="status">正在选择可用线路…</p>
+<a id="first" href="https://guangcheng-fleet.pages.dev/#pass">进入系统</a>
+<a id="second" href="https://guangcheng-wuliu.jobtrack-cloud.workers.dev/#pass">备用入口</a>
+<small>仅在进入本公司登录页后粘贴个人令牌。无需 GitHub 账号。</small>
+</main>
+<script>
+const statusLine=document.getElementById('message')
+let ended=false
+const probes=[]
+function tryRoute(id){
+ const url=document.getElementById(id).href
+ const image=new Image()
+ probes.push(image)
+ image.onload=()=>{if(!ended){ended=true;statusLine.textContent='正在打开登录页…';location.replace(url)}}
+ image.src=new URL('/practice.svg?ping='+Date.now(),url).href
+}
+if(location.search==='?manual'){statusLine.textContent='请选择访问线路。'}
+else{
+ tryRoute('first')
+ setTimeout(()=>{if(!ended)tryRoute('second')},3500)
+ setTimeout(()=>{if(!ended){ended=true;statusLine.textContent='连接较慢，请手动选择入口或切换手机网络后重试。'}},12000)
+}
+</script></body></html>
